@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #000;
+    overflow-x: hidden;
+  }
+  
+  /* Global center alignment for all content */
+  * {
+    text-align: center;
+  }
+  
+  /* Center all sections */
+  section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Center all containers and divs */
+  div {
+    text-align: center;
+  }
+  
+  /* Center grid layouts */
+  .grid {
+    justify-items: center;
+    text-align: center;
+  }
+  
+  /* Center flex layouts */
+  .flex {
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Center form elements while maintaining functionality */
+  form {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Center form inputs but keep text left-aligned inside */
+  input, textarea {
+    text-align: left;
+  }
+  
+  /* Center all text elements */
+  h1, h2, h3, h4, h5, h6, p, span, a, button {
+    text-align: center;
+  }
+  
+  /* Center navigation items */
+  nav {
+    text-align: center;
+  }
+  
+  /* Center footer content */
+  footer {
+    text-align: center;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-radial {
+    background: radial-gradient(circle at center, var(--tw-gradient-stops));
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(147, 51, 234, 0.5), 
+                 0 0 20px rgba(236, 72, 153, 0.3), 
+                 0 0 30px rgba(59, 130, 246, 0.2);
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px rgba(147, 51, 234, 0.5), 
+                   0 0 20px rgba(236, 72, 153, 0.3), 
+                   0 0 30px rgba(59, 130, 246, 0.2);
+    }
+    to {
+      text-shadow: 0 0 20px rgba(147, 51, 234, 0.8), 
+                   0 0 30px rgba(236, 72, 153, 0.6), 
+                   0 0 40px rgba(59, 130, 246, 0.4);
+    }
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ec4899, #8b5cf6, #3b82f6);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #f97316, #ec4899, #8b5cf6);
+  }
+  
+  /* Hide scrollbar for horizontal mobile nav */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Ensure mobile responsiveness */
+@media (max-width: 640px) {
+  .text-4xl {
+    font-size: 2.5rem;
+  }
+  
+  .text-6xl {
+    font-size: 3.5rem;
+  }
+  
+  .text-8xl {
+    font-size: 4.5rem;
+  }
+}
